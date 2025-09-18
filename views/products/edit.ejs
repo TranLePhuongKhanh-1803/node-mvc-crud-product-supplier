@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+    <h1>Edit Product</h1>
+    <form method="POST" action="/products/<%= product._id %>?_method=PUT">
+        <input name="name" value="<%= product.name %>" required />
+        <input name="price" type="number" value="<%= product.price %>" required />
+        <input name="quantity" type="number" value="<%= product.quantity %>" required />
+        <select name="supplierId" required>
+    <% suppliers.forEach(s => { %>
+      <option value="<%= s._id %>" <%= product.supplierId.equals(s._id) ? 'selected':''%>><%= s.name %></option>
+    <% }) %>
+  </select>
+        <button>Update</button>
+    </form>
+    <%- include('../partials/footer') %>

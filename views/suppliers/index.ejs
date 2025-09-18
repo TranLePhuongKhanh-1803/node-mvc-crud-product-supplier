@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+    <h1>Suppliers</h1>
+    <% if (currentUser) { %><a href="/suppliers/new">Add Supplier</a>
+        <% } %>
+            <ul>
+                <% suppliers.forEach(s => { %>
+                    <li>
+                        <%= s.name %> -
+                            <%= s.address %> -
+                                <%= s.phone %>
+                                    <% if (currentUser) { %>
+                                        <a href="/suppliers/<%= s._id %>/edit">Edit</a>
+                                        <form method="POST" action="/suppliers/<%= s._id %>?_method=DELETE" style="display:inline">
+                                            <button>Delete</button>
+                                        </form>
+                                        <% } %>
+                    </li>
+                    <% }) %>
+            </ul>
+            <%- include('../partials/footer') %>

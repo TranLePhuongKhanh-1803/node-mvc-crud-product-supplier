@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+
+    <h1>Products</h1>
+
+    <form method="GET" action="/">
+        <select name="supplier">
+    <option value="">-- All suppliers --</option>
+    <% suppliers.forEach(s => { %>
+      <option value="<%= s._id %>" <%= selectedSupplier==s._id ? 'selected':''%>><%= s.name %></option>
+    <% }) %>
+  </select>
+        <input name="q" value="<%= q %>" placeholder="Search product" />
+        <button>Search</button>
+    </form>
+
+    <% if (currentUser) { %>
+        <a href="/products/new">Add Product</a> |
+        <a href="/suppliers/new">Add Supplier</a>
+        <% } %>
+
+            <table border="1" cellpadding="6">
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Supplier</th>
+                    <th>Actions</th>
+                </tr>
+                <% products.forEach(p => { %>
+                    <tr>
+                        <td>
+                            <%= p.name %>
+                        </td>
+                        <td>
+                            <%= p.price %>
+                        </td>
+                        <td>
+                            <%= p.quantity %>
+                        </td>
+                        <td>
+                            <%= p.supplierId ? p.supplierId.name : '' %>
+                        </td>
+                        <td>
+                            <% if (currentUser) { %>
+                                <a href="/products/<%= p._id %>/edit">Edit</a>
+                                <form method="POST" action="/products/<%= p._id %>?_method=DELETE" style="display:inline">
+                                    <button>Delete</button>
+                                </form>
+                                <% } %>
+                        </td>
+                    </tr>
+                    <% }) %>
+            </table>
+
+            <%- include('partials/footer') %>
